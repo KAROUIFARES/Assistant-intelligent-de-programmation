@@ -1,0 +1,7 @@
+# L'interface n'est accessible que depuis cet ordinateur (pas depuis le réseau local)
+[server]
+address = "localhost"
+port = 8501
+
+[browser]
+gatherUsageStats = false

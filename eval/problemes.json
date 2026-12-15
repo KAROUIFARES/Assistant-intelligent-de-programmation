@@ -1,0 +1,52 @@
+[
+  {
+    "id": "P01",
+    "enonce": "Écris une fonction est_palindrome(s: str) -> bool qui indique si une chaîne est un palindrome en ignorant la casse, les espaces et la ponctuation (seuls les lettres et chiffres comptent).",
+    "tests_reference": "from solution import est_palindrome\n\ndef test_simple():\n    assert est_palindrome(\"kayak\")\n    assert not est_palindrome(\"python\")\n\ndef test_casse_et_espaces():\n    assert est_palindrome(\"Esope reste ici et se repose\")\n\ndef test_ponctuation():\n    assert est_palindrome(\"A man, a plan, a canal: Panama!\")\n    assert not est_palindrome(\"ab, c\")\n\ndef test_vide():\n    assert est_palindrome(\"\")\n    assert est_palindrome(\"!!\")\n"
+  },
+  {
+    "id": "P02",
+    "enonce": "Écris une fonction fusionner_intervalles(intervalles: list[list[int]]) -> list[list[int]] qui fusionne les intervalles fermés [début, fin] qui se chevauchent ou se touchent, et renvoie le résultat trié par début.",
+    "tests_reference": "from solution import fusionner_intervalles\n\ndef test_chevauchement():\n    assert fusionner_intervalles([[1, 3], [2, 6], [8, 10], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]\n\ndef test_bords_qui_se_touchent():\n    assert fusionner_intervalles([[1, 4], [4, 5]]) == [[1, 5]]\n\ndef test_desordre():\n    assert fusionner_intervalles([[5, 7], [1, 2], [2, 3]]) == [[1, 3], [5, 7]]\n\ndef test_inclus():\n    assert fusionner_intervalles([[1, 10], [2, 3]]) == [[1, 10]]\n\ndef test_vide():\n    assert fusionner_intervalles([]) == []\n"
+  },
+  {
+    "id": "P03",
+    "enonce": "Écris une fonction vers_romain(n: int) -> str qui convertit un entier entre 1 et 3999 en chiffres romains (notation soustractive standard : IV, IX, XL, XC, CD, CM).",
+    "tests_reference": "from solution import vers_romain\n\ndef test_petits():\n    assert vers_romain(1) == \"I\"\n    assert vers_romain(4) == \"IV\"\n    assert vers_romain(9) == \"IX\"\n\ndef test_moyens():\n    assert vers_romain(58) == \"LVIII\"\n    assert vers_romain(944) == \"CMXLIV\"\n\ndef test_grands():\n    assert vers_romain(1994) == \"MCMXCIV\"\n    assert vers_romain(3999) == \"MMMCMXCIX\"\n"
+  },
+  {
+    "id": "P04",
+    "enonce": "Écris une fonction compresser(s: str) -> str qui compresse une chaîne par plages : chaque suite de caractères identiques consécutifs devient le caractère suivi de sa longueur (\"aaaabbbcc\" -> \"a4b3c2\"). Si le résultat n'est pas strictement plus court que la chaîne d'origine, renvoie la chaîne d'origine.",
+    "tests_reference": "from solution import compresser\n\ndef test_compression_utile():\n    assert compresser(\"aaabbbbcc\") == \"a3b4c2\"\n    assert compresser(\"aaaaaaaaaaaa\") == \"a12\"\n\ndef test_compression_inutile():\n    assert compresser(\"abc\") == \"abc\"\n    assert compresser(\"aabb\") == \"aabb\"\n\ndef test_vide():\n    assert compresser(\"\") == \"\"\n\ndef test_casse_distincte():\n    assert compresser(\"aaaAAA\") == \"a3A3\"\n"
+  },
+  {
+    "id": "P05",
+    "enonce": "Écris une fonction parentheses_valides(s: str) -> bool qui vérifie si une chaîne contenant uniquement les caractères ()[]{} est bien parenthésée.",
+    "tests_reference": "from solution import parentheses_valides\n\ndef test_ok():\n    assert parentheses_valides('()[]{}')\n    assert parentheses_valides('{[()]}')\n\ndef test_ko():\n    assert not parentheses_valides('(]')\n    assert not parentheses_valides('([)]')\n    assert not parentheses_valides('((')\n    assert not parentheses_valides(')')\n\ndef test_vide():\n    assert parentheses_valides('')\n"
+  },
+  {
+    "id": "P06",
+    "enonce": "Écris une fonction plus_longue_sous_chaine(s: str) -> int qui renvoie la longueur de la plus longue sous-chaîne (caractères contigus) sans caractère répété.",
+    "tests_reference": "from solution import plus_longue_sous_chaine\n\ndef test_exemples():\n    assert plus_longue_sous_chaine(\"abcabcbb\") == 3\n    assert plus_longue_sous_chaine(\"bbbbb\") == 1\n    assert plus_longue_sous_chaine(\"pwwkew\") == 3\n\ndef test_piege_fenetre():\n    assert plus_longue_sous_chaine(\"abba\") == 2\n    assert plus_longue_sous_chaine(\"dvdf\") == 3\n\ndef test_limites():\n    assert plus_longue_sous_chaine(\"\") == 0\n    assert plus_longue_sous_chaine(\" \") == 1\n"
+  },
+  {
+    "id": "P07",
+    "enonce": "Écris une fonction rendu_monnaie(pieces: list[int], montant: int) -> int qui renvoie le nombre minimal de pièces nécessaires pour obtenir exactement le montant (chaque valeur de pièce est disponible en quantité illimitée), ou -1 si c'est impossible.",
+    "tests_reference": "from solution import rendu_monnaie\n\ndef test_classique():\n    assert rendu_monnaie([1, 2, 5], 11) == 3\n\ndef test_impossible():\n    assert rendu_monnaie([2], 3) == -1\n\ndef test_zero():\n    assert rendu_monnaie([1], 0) == 0\n\ndef test_glouton_echoue():\n    assert rendu_monnaie([1, 3, 4], 6) == 2\n\ndef test_grand_montant():\n    assert rendu_monnaie([1, 5, 10, 25], 63) == 6\n"
+  },
+  {
+    "id": "P08",
+    "enonce": "Écris une fonction rotation_matrice(m: list[list[int]]) -> list[list[int]] qui renvoie une nouvelle matrice correspondant à la rotation de m de 90 degrés dans le sens des aiguilles d'une montre. La matrice d'origine ne doit pas être modifiée.",
+    "tests_reference": "from solution import rotation_matrice\n\ndef test_carree():\n    assert rotation_matrice([[1, 2], [3, 4]]) == [[3, 1], [4, 2]]\n    assert rotation_matrice([[1, 2, 3], [4, 5, 6], [7, 8, 9]]) == [[7, 4, 1], [8, 5, 2], [9, 6, 3]]\n\ndef test_rectangulaire():\n    assert rotation_matrice([[1, 2, 3], [4, 5, 6]]) == [[4, 1], [5, 2], [6, 3]]\n\ndef test_un_element():\n    assert rotation_matrice([[7]]) == [[7]]\n\ndef test_originale_intacte():\n    m = [[1, 2], [3, 4]]\n    rotation_matrice(m)\n    assert m == [[1, 2], [3, 4]]\n"
+  },
+  {
+    "id": "P09",
+    "enonce": "Écris une fonction mots_frequents(texte: str, k: int) -> list[str] qui renvoie les k mots les plus fréquents d'un texte. Les mots sont comparés en minuscules et séparés par tout caractère qui n'est pas une lettre (les lettres accentuées comptent comme des lettres). Tri par fréquence décroissante, puis par ordre alphabétique en cas d'égalité.",
+    "tests_reference": "from solution import mots_frequents\n\ndef test_simple():\n    assert mots_frequents(\"le chat et le chien et le rat\", 2) == [\"le\", \"et\"]\n\ndef test_egalite_alphabetique():\n    assert mots_frequents(\"b a c b a c d\", 3) == [\"a\", \"b\", \"c\"]\n\ndef test_casse_et_ponctuation():\n    assert mots_frequents(\"Oui, oui ! NON... non? oui.\", 2) == [\"oui\", \"non\"]\n\ndef test_accents():\n    assert mots_frequents(\"été été hiver\", 1) == [\"été\"]\n\ndef test_vide():\n    assert mots_frequents(\"\", 3) == []\n"
+  },
+  {
+    "id": "P10",
+    "enonce": "Écris une fonction nombre_iles(grille: list[list[str]]) -> int qui compte les îles d'une grille de \"1\" (terre) et \"0\" (eau). Une île est un groupe de cases \"1\" reliées horizontalement ou verticalement (pas en diagonale).",
+    "tests_reference": "from solution import nombre_iles\n\ndef test_une_ile():\n    g = [[\"1\", \"1\", \"0\"], [\"1\", \"1\", \"0\"], [\"0\", \"0\", \"0\"]]\n    assert nombre_iles(g) == 1\n\ndef test_plusieurs():\n    g = [[\"1\", \"1\", \"0\", \"0\", \"0\"],\n         [\"1\", \"1\", \"0\", \"0\", \"0\"],\n         [\"0\", \"0\", \"1\", \"0\", \"0\"],\n         [\"0\", \"0\", \"0\", \"1\", \"1\"]]\n    assert nombre_iles(g) == 3\n\ndef test_diagonale_ne_relie_pas():\n    assert nombre_iles([[\"1\", \"0\"], [\"0\", \"1\"]]) == 2\n\ndef test_vide():\n    assert nombre_iles([]) == 0\n    assert nombre_iles([[\"0\"]]) == 0\n"
+  }
+]

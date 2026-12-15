@@ -1,0 +1,3 @@
+Écris une fonction jour_suivant(date: str) -> str qui reçoit une date au format "JJ/MM/AAAA"
+et renvoie la date du lendemain au même format. Gère les fins de mois, les fins d'année et les années
+bissextiles (divisibles par 4, sauf les siècles non divisibles par 400). N'utilise pas le module datetime.

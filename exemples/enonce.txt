@@ -1,0 +1,3 @@
+Écris une fonction fizzbuzz(n: int) -> list[str] qui renvoie la liste des nombres de 1 à n
+sous forme de chaînes, en remplaçant les multiples de 3 par "Fizz", les multiples de 5 par "Buzz"
+et les multiples de 15 par "FizzBuzz".
