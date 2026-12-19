@@ -130,5 +130,7 @@ Sortie de pytest :
 {sortie}
 ```
 
-Garde la signature : {signature}
-Réponds avec un seul bloc ```python``` contenant le code complet corrigé."""
+Règles :
+- garde la signature : {signature}
+- l'énoncé fait foi : ne fais jamais contredire l'énoncé au code pour satisfaire un test
+- réponds avec un seul bloc ```python``` contenant le code complet corrigé"""

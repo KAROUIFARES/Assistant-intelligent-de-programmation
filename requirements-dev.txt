@@ -1,0 +1,3 @@
+-r requirements.txt
+playwright>=1.40     # pilote Edge pour filmer la démo
+imageio-ffmpeg>=0.5  # conversion de la vidéo en MP4 et GIF

@@ -53,17 +53,32 @@ def test_correction_des_tests():
     assert "dont 1 sur les tests" in final["rapport"]
 
 
-def test_tests_fournis_jamais_modifies():
-    # Même si le diagnostic accuse les tests, ceux de l'utilisateur font foi
+def test_tests_fournis_corrects_code_corrige():
+    # Tests fournis justes, code faux : correction classique du code
     tests_utilisateur = "from solution import carre\n\ndef test_carre():\n    assert carre(3) == 9\n"
-    faux = FakeListChatModel(responses=[ANALYSE, CODE_FAUX, DIAG_TESTS, CODE_BON])
+    faux = FakeListChatModel(responses=[ANALYSE, CODE_FAUX, DIAG, CODE_BON])
     app = construire_graphe(ClientLLM(faux))
     final = app.invoke(etat_initial("Écris carre(x).", tests_fournis=tests_utilisateur),
                        {"recursion_limit": 60})
 
     assert final["resultat"]["reussi"]
     assert final["tests"] == tests_utilisateur
-    assert final["corrections_tests"] == 0
+    assert final["iteration"] == 1
+
+
+def test_test_fourni_faux_signale_sans_tricher():
+    # Le diagnostic accuse un test FOURNI : l'agent ne le modifie pas, ne touche pas
+    # au code (pas de triche), s'arrête et le signale dans le rapport.
+    tests_faux = "from solution import carre\n\ndef test_carre():\n    assert carre(3) == 10\n"
+    faux = FakeListChatModel(responses=[ANALYSE, CODE_BON, DIAG_TESTS])
+    app = construire_graphe(ClientLLM(faux))
+    final = app.invoke(etat_initial("Écris carre(x).", tests_fournis=tests_faux),
+                       {"recursion_limit": 60})
+
+    assert not final["resultat"]["reussi"]
+    assert final["tests"] == tests_faux
+    assert "x * x" in final["code"] and final["iteration"] == 0
+    assert "Test fourni contradictoire" in final["rapport"]
 
 
 def test_corrections_des_tests_limitees():

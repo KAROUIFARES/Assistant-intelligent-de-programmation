@@ -44,6 +44,8 @@ def executer_tests(code: str, tests: str, timeout: int = 10) -> ResultatExecutio
             "PATH": os.environ.get("PATH", ""),
             "PYTHONDONTWRITEBYTECODE": "1",
             "PYTHONIOENCODING": "utf-8",
+            # pas de plugins pytest tiers (ex. langsmith) : démarrage 4x plus rapide
+            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
         }
         if os.name == "nt":  # Windows a besoin de ces variables pour lancer Python
             for var in ("SYSTEMROOT", "TEMP", "TMP"):

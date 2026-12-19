@@ -38,6 +38,7 @@ def construire_graphe(client: ClientLLM, timeout: int = 10):
     g.add_conditional_edges("diagnostiquer", nodes.choisir_correction, {
         "corriger": "corriger",
         "corriger_tests": "corriger_tests",
+        "signaler": "rapport",        # test fourni contradictoire : arrêt et avertissement
     })
     g.add_edge("corriger", "executer")
     g.add_edge("corriger_tests", "executer")

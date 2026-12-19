@@ -78,10 +78,13 @@ def diagnostiquer(etat: EtatAgent, client: ClientLLM) -> dict:
 
 # Aiguillage après le diagnostic : corriger le code ou les tests ? ---------
 def choisir_correction(etat: EtatAgent) -> str:
-    if (etat.get("cible_correction") == "tests"
-            and not etat.get("tests_fournis")          # les tests de l'utilisateur font foi
-            and etat.get("corrections_tests", 0) < MAX_CORRECTIONS_TESTS):
-        return "corriger_tests"
+    if etat.get("cible_correction") == "tests":
+        if etat.get("tests_fournis"):
+            # Un test fourni contredit l'énoncé : on ne le modifie pas, et on ne
+            # fausse pas le code pour le satisfaire -> on s'arrête et on le signale.
+            return "signaler"
+        if etat.get("corrections_tests", 0) < MAX_CORRECTIONS_TESTS:
+            return "corriger_tests"
     return "corriger"
 
 
@@ -124,6 +127,11 @@ def rapport(etat: EtatAgent) -> dict:
                       f"({h['nb_reussis']} OK / {h['nb_echoues']} KO)")
     lignes += ["", "## Code final", "```python", etat["code"].rstrip(), "```",
                "", "## Tests", "```python", etat["tests"].rstrip(), "```"]
+    if not res["reussi"] and etat.get("tests_fournis") and etat.get("cible_correction") == "tests":
+        lignes += ["", "## ⚠️ Test fourni contradictoire",
+                   "Le diagnostic juge qu'un des tests fournis contredit l'énoncé. "
+                   "L'agent ne modifie pas tes tests et ne fausse pas son code pour les satisfaire : "
+                   "vérifie ce test.", "", etat.get("diagnostic", "")]
     if not res["reussi"]:
         lignes += ["", "## Dernière sortie de pytest", "```", res["sortie"][-1500:], "```"]
     return {"rapport": "\n".join(lignes)}

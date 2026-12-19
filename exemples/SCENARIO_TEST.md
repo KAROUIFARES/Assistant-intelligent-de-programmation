@@ -16,11 +16,12 @@ Comptez environ 15 minutes en tout. Chaque étape indique le résultat attendu.
 python -m pytest -v
 ```
 
-**Attendu :** `13 passed`. Ces tests utilisent un faux LLM et vérifient :
+**Attendu :** `14 passed`, en une vingtaine de secondes. Ces tests utilisent un faux LLM et vérifient :
 - l'extraction du code et du JSON ;
 - le bac à sable : code juste, code faux, erreur de syntaxe, boucle infinie coupée au bout de 3 s ;
 - le graphe complet : une correction puis la réussite, l'abandon après le maximum de corrections,
-  la correction d'un test faux, la protection des tests fournis et la limite de 2 corrections de tests.
+  la correction d'un test faux, la protection des tests fournis, la limite de 2 corrections de tests
+  et le signalement d'un test fourni faux sans triche.
 
 Si cette étape échoue, le problème vient de l'installation, pas de Gemini.
 
@@ -80,12 +81,15 @@ python main.py --fichier exemples/enonce.txt --tests exemples/tests_fizzbuzz_fau
 ```
 
 **Attendu :**
-- L'agent fait 3 exécutions avec `1 OK / 1 KO`, suivies de deux cycles `[diagnostiquer]` puis `[corriger]`.
-- Le rapport indique `ÉCHEC` et `Corrections effectuées : 2 (dont 0 sur les tests)`.
+- Une seule exécution donne `1 OK / 1 KO`. Le diagnostic désigne ensuite le test, et l'agent passe directement à `[rapport]`.
+- Le rapport indique `ÉCHEC`, `Corrections effectuées : 0`, ainsi qu'une section **« ⚠️ Test fourni contradictoire »**.
 - Le programme se termine avec le code `1`. Pour le vérifier, tapez `echo $LASTEXITCODE` juste après.
 
+Le diagnostic vient du modèle : il arrive qu'il désigne d'abord le code. L'agent fait alors un ou deux cycles
+`[diagnostiquer]` puis `[corriger]`, mais la règle « l'énoncé fait foi » lui interdit de fausser son code.
+
 **Ce que ça prouve :**
-- **La boucle s'arrête toujours.** La limite `--max-iter` est respectée.
+- **L'agent s'arrête au lieu de s'acharner.** Il ne gaspille pas de corrections sur un test qu'il ne doit pas satisfaire.
 - **Vos tests ne sont jamais modifiés.** Ceux passés avec `--tests` font foi, même si le diagnostic les juge faux.
 - **L'agent ne fausse pas son code.** Ouvrez `sorties/faux/solution.py` : le code renvoie toujours `"FizzBuzz"`
   pour 15. L'agent n'a pas cassé un code juste pour satisfaire un test faux.
@@ -119,15 +123,19 @@ python evaluate.py
 
 ---
 
-## 8. (Optionnel) Interface web
+## 8. Interface web
 
 ```powershell
-pip install streamlit
 streamlit run app_streamlit.py
 ```
 
-**Attendu :** une page s'ouvre dans le navigateur. Collez le contenu de `exemples/enonce_date.txt`, cliquez sur
-**Résoudre**, puis suivez les étapes en direct. Le code et les tests s'affichent côte à côte.
+**Attendu :** une page s'ouvre sur http://localhost:8501.
+1. Dans la barre latérale, choisissez l'exemple **« Jour suivant (années bissextiles) »**, puis cliquez sur **🚀 Résoudre**.
+2. Le graphe s'allume en direct : vert pour une étape faite, orange pour l'étape en cours.
+3. Les résultats apparaissent : indicateurs, onglets Code, Tests, Historique, Diagnostics et Rapport, et boutons de téléchargement.
+4. Choisissez ensuite **« FizzBuzz avec un test volontairement faux »** et relancez : un avertissement jaune signale le test contradictoire.
+
+La vidéo [`docs/demo.mp4`](../docs/demo.mp4) montre exactement ce déroulé.
 
 ---
 
