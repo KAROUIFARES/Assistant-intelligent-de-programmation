@@ -182,6 +182,11 @@ def main() -> None:
         try:
             with sync_playwright() as p:
                 navigateur = p.chromium.launch(channel="msedge", headless=not args.visible)
+                # Préchauffage sans caméra : le modèle se charge, la vidéo commence sur l'interface
+                prechauffe = navigateur.new_page()
+                prechauffe.goto(URL)
+                prechauffe.get_by_text("Graphe de l'agent").wait_for(timeout=120_000)
+                prechauffe.close()
                 contexte = navigateur.new_context(
                     viewport={"width": LARGEUR, "height": HAUTEUR}, color_scheme="dark",
                     record_video_dir=tmp, record_video_size={"width": LARGEUR, "height": HAUTEUR})
